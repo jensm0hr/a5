@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Shaken, Not Stirred</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="prompt">
+    <h2>Make a {{ drinkName }}!</h2>
+    <p>Tap ingredients, then shake the glass</p>
+  </div>
+
+  <div class="board">
+    <div class="column">
+      @for (n of left; track n) {
+        <app-ingredient-tile [name]="n" [selected]="isSelected(n)" (click)="toggle(n)" />
+      }
+    </div>
+
+    <div class="column">
+      @for (n of right; track n) {
+        <app-ingredient-tile [name]="n" [selected]="isSelected(n)" (click)="toggle(n)" />
+      }
+    </div>
+  </div>
+
+  <div class="glass-area">
+    <div class="glass" aria-hidden="true">🥃</div>
+    <p class="count">{{ selected.length }} in the glass</p>
+    <ion-button (click)="shake()">Shake</ion-button>
+    <p class="result" aria-live="polite">{{ result }}</p>
+  </div>
+</ion-content>
