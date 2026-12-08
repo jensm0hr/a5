@@ -1,0 +1,15 @@
+@media (prefers-reduced-motion: reduce) { .glass, .tilt { transition: none; } }
+.prompt { text-align: center; padding: 12px; }
+.board { display: flex; justify-content: space-between; padding: 0 12px; }
+.column { display: flex; flex-direction: column; gap: 16px; }
+.glass-area { text-align: center; padding: 16px; }
+.glass {
+  font-size: 64px; display: inline-block; position: relative; z-index: 10;
+  touch-action: none; user-select: none; cursor: grab;
+  transition: transform 0.25s ease;
+}
+.glass.dragging { transition: none; cursor: grabbing; }
+.glass.done { opacity: 0.4; cursor: not-allowed; }
+.tilt { display: inline-block; transition: transform 0.12s ease; }
+.hint { font-size: 0.85rem; opacity: 0.7; }
+.result { font-weight: bold; min-height: 1.5em; }

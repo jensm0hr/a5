@@ -1,2 +1,21 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+:root {
+  --wood: #1a1410;
+  --wood-dark: #120d09;
+  --cream: #f3e9d2;
+  --brass: #c9a227;
+  --cherry: #8c2f39;
+  --font-display: 'Limelight', Georgia, serif;
+
+  --ion-font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ion-background-color: var(--wood);
+  --ion-text-color: var(--cream);
+
+  --ion-color-primary: #c9a227;
+  --ion-color-primary-rgb: 201, 162, 39;
+  --ion-color-primary-contrast: #1a1410;
+  --ion-color-primary-contrast-rgb: 26, 20, 16;
+  --ion-color-primary-shade: #b18f22;
+  --ion-color-primary-tint: #cfab3c;
+}

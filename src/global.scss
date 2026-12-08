@@ -35,3 +35,28 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-toolbar {
+  --background: var(--wood-dark);
+  --color: var(--cream);
+  border-bottom: 2px solid var(--brass);
+}
+
+ion-tab-bar {
+  --background: var(--wood-dark);
+  --color: #a89878;
+  --color-selected: var(--brass);
+  border-top: 2px solid var(--brass);
+}
+
+ion-button {
+  --border-radius: 999px;
+  --box-shadow: 0 3px 0 #8a6f14;
+  font-family: var(--font-display);
+}
+
+h2 { font-family: var(--font-display); color: var(--brass); font-weight: normal; }
+
+ion-content::part(background) {
+  background: radial-gradient(ellipse at top, #2a2018 0%, var(--wood) 70%);
+}

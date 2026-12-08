@@ -1,0 +1,36 @@
+<div class="prompt">
+  <h2>Make a {{ round().drink }}!</h2>
+  <p>Tap the ingredients to add them to the glass</p>
+</div>
+
+<div class="board">
+  <div class="column">
+    @for (n of left(); track n) {
+      <app-ingredient-tile [name]="n" [selected]="isSelected(n)" (click)="toggle(n)" />
+    }
+  </div>
+  <div class="column">
+    @for (n of right(); track n) {
+      <app-ingredient-tile [name]="n" [selected]="isSelected(n)" (click)="toggle(n)" />
+    }
+  </div>
+</div>
+
+<div class="glass-area">
+  <div class="glass"
+    [class.dragging]="isDragging()"
+    [class.done]="locked()"
+    role="button" tabindex="0"
+    aria-label="Shake the glass to submit your drink. Press Enter or Space to shake."
+    (pointerdown)="onDown($event)" (pointermove)="onMove($event)"
+    (pointerup)="onUp()" (pointercancel)="onUp()"
+    (keydown.enter)="submit()"
+    (keydown.space)="$event.preventDefault(); submit()"
+    [style.transform]="'translate(' + dragX() + 'px,' + dragY() + 'px)'">
+    <span class="tilt" [style.transform]="'rotate(' + tilt() + 'deg)'">🥃</span>
+  </div>
+  <p class="count">{{ selected().length }} in the glass</p>
+  <p class="hint">Hold the glass, then swipe up and down to shake</p>
+  <p class="result" aria-live="polite">{{ message() }}</p>
+  <ng-content />
+</div>
